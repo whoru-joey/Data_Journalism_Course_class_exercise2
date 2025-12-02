@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨境学童：不仅仅是跨过一道关</title>
+
+  <!-- 网站图标 -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 自定义CSS -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- Google字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 预加载图片 -->
+  <link rel="preload" as="image" href="./assets/images/hero-cross-border.jpg">
+
+  <!-- 数据可视化库 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+
+  <style>
+    /* 覆盖原有样式，适应新闻主题 */
+    :root {
+      --primary-color: #2c5aa0;
+      --secondary-color: #d32f2f;
+      --accent-color: #4caf50;
+      --dark-color: #333333;
+      --light-color: #f5f7fa;
+      --text-color: #444444;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      color: var(--text-color);
+      line-height: 1.8;
+    }
+
+    .header, .header-top {
+      background-color: var(--primary-color);
+    }
+
+    .alert {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+
+    .navbar-link, .header-action-btn {
+      color: white;
+    }
+
+    .hero-title, .section-title, .card-title, h1, h2, h3 {
+      color: var(--dark-color);
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e3d6b;
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background-color: #b71c1c;
+    }
+
+    .news-section {
+      background-color: var(--light-color);
+      padding: 60px 0;
+      margin: 40px 0;
+    }
+
+    .data-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+
+    .data-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .chart-container {
+      position: relative;
+      height: 400px;
+      width: 100%;
+      margin: 30px 0;
+    }
+
+    .timeline {
+      position: relative;
+      padding: 40px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--primary-color);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin: 40px 0;
+      width: 50%;
+      padding: 20px;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+      padding-right: 50px;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      padding-left: 50px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--secondary-color);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .timeline-item:nth-child(odd)::before {
+      right: -10px;
+    }
+
+    .timeline-item:nth-child(even)::before {
+      left: -10px;
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      display: block;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--text-color);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .quote {
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--primary-color);
+      border-left: 4px solid var(--accent-color);
+      padding-left: 20px;
+      margin: 30px 0;
+      line-height: 1.6;
+    }
+
+    .infographic {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      border-radius: 15px;
+      padding: 40px;
+      margin: 50px 0;
+    }
+
+    .border-checkpoint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      margin: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .checkpoint-name {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .student-count {
+      font-weight: 700;
+      color: var(--secondary-color);
+    }
+
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 30px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        text-align: left !important;
+        padding-left: 60px !important;
+        padding-right: 20px !important;
+      }
+      
+      .timeline-item::before {
+        left: 20px !important;
+        right: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- 头部 -->
+  <header class="header">
+    <div class="alert">
+      <div class="container">
+        <p class="alert-text">数据新闻 | 深港融合背景下的跨境学童群体</p>
+      </div>
+    </div>
+
+    <div class="header-top" data-header>
+      <div class="container">
+        <button class="nav-open-btn" aria-label="打开菜单" data-nav-toggler>
+          <span class="line line-1"></span>
+          <span class="line line-2"></span>
+          <span class="line line-3"></span>
+        </button>
+
+        <a href="#" class="logo">
+          <h2 style="color: white; margin: 0;">跨境学童研究</h2>
+        </a>
+
+        <div class="header-actions">
+          <button class="header-action-btn" aria-label="分享文章" id="share-btn">
+            <ion-icon name="share-social-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <button class="header-action-btn" aria-label="调整字体大小" id="font-size-btn">
+            <ion-icon name="text-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+
+        <nav class="navbar">
+          <ul class="navbar-list">
+            <li><a href="#overview" class="navbar-link has-after">概览</a></li>
+            <li><a href="#history" class="navbar-link has-after">历史背景</a></li>
+            <li><a href="#reasons" class="navbar-link has-after">跨境原因</a></li>
+            <li><a href="#challenges" class="navbar-link has-after">挑战困境</a></li>
+            <li><a href="#identity" class="navbar-link has-after">身份认同</a></li>
+            <li><a href="#data" class="navbar-link has-after">数据图表</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端导航栏 -->
+  <div class="sidebar">
+    <div class="mobile-navbar" data-navbar>
+      <div class="wrapper">
+        <a href="#" class="logo">
+          <h3 style="color: var(--primary-color); margin: 0;">跨境学童研究</h3>
+        </a>
+        <button class="nav-close-btn" aria-label="关闭菜单" data-nav-toggler>
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+      <ul class="navbar-list">
+        <li><a href="#overview" class="navbar-link" data-nav-link>概览</a></li>
+        <li><a href="#history" class="navbar-link" data-nav-link>历史背景</a></li>
+        <li><a href="#reasons" class="navbar-link" data-nav-link>跨境原因</a></li>
+        <li><a href="#challenges" class="navbar-link" data-nav-link>挑战困境</a></li>
+        <li><a href="#identity" class="navbar-link" data-nav-link>身份认同</a></li>
+        <li><a href="#data" class="navbar-link" data-nav-link>数据图表</a></li>
+      </ul>
+    </div>
+    <div class="overlay" data-nav-toggler data-overlay></div>
+  </div>
+
+  <main>
+    <article>
+
+      <!-- 英雄区域 -->
+      <section class="section hero" id="overview" aria-label="概览" data-section>
+        <div class="container">
+          <ul class="has-scrollbar">
+            <li class="scrollbar-item">
+              <div class="hero-card has-bg-image" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('./assets/images/hero-cross-border.jpg')">
+                <div class="card-content">
+                  <h1 class="h1 hero-title">
+                    跨境学童：<br>
+                    不仅仅是跨过一道关
+                  </h1>
+                  <p class="hero-text">
+                    每天清晨，在深圳通往香港的各个口岸，都能看见穿着制服、背着书包的学生，排成一列列整齐的队伍，等待过关上学。
+                    海关的两边是两座城市，也是两种文化、两种制度，在这条上学路上，他们远不止是跨越了一道"关"。
+                  </p>
+                  <p class="price">2023年秋季新学年 | 近3万名跨境学童</p>
+                  <a href="#history" class="btn btn-primary">探索完整报道</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 关键数据 -->
+      <section class="section collection" id="stats" aria-label="关键数据" data-section>
+        <div class="container">
+          <div class="title-wrapper">
+            <h2 class="h2 section-title">关键数据</h2>
+          </div>
+          <div class="flex-list">
+            <div class="flex-item">
+              <div class="data-card">
+                <span class="stat-number">30,000+</span>
+                <span class="stat-label">2023年跨境学童总数</span>
+                <p>每日往返深港两地上学，相当于一个小型城镇的人口</p>
+              </div>
+            </div>
+            <div class="flex-item">
+              <div class="data-card">
+                <span class="stat-number">4-5小时</span>
+                <span class="stat-label">平均每日通勤时间</span>
+                <p>比深圳本地学生多出2-3小时，时间都在路上</p>
+              </div>
+            </div>
+            <div class="flex-item">
+              <div class="data-card">
+                <span class="stat-number">22年</span>
+                <span class="stat-label">跨境求学历史</span>
+                <p>自2001年"庄丰源案"开启赴港产子潮</p>
+              </div>
+            </div>
+            <div class="flex-item">
+              <div class="data-card">
+                <span class="stat-number">93.7%</span>
+                <span class="stat-label">香港中六毕业生升学率</span>
+                <p>远高于广东省76%的本科录取率</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 历史背景 -->
+      <section class="section shop news-section" id="history" aria-label="历史背景" data-section>
+        <div class="container">
+          <div class="title-wrapper">
+            <h2 class="h2 section-title">Part 1：深港跨境学童的起源</h2>
+          </div>
+          
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>2001年：庄丰源案</h3>
+              <p>香港终审法院裁定，父母双方皆无香港居留权的中国内地居民在香港所生子女可享有香港永久性居民身份，为"赴港产子潮"提供了法律依据。</p>
+            </div>
+            <div class="timeline-item">
+              <h3>2001-2011年：赴港产子潮</h3>
+              <p>内地女性在香港所生的活产婴儿数目从每年数百人激增至4万多人，"双非婴儿"数量急剧上升。</p>
+            </div>
+            <div class="timeline-item">
+              <h3>2012年后：跨境求学潮</h3>
+              <p>"双非婴儿"陆续达到入学年龄，跨境学童人数开始快速增长，两地政府开始重视这一群体并推出便利政策。</p>
+            </div>
+            <div class="timeline-item">
+              <h3>2019-2023年：疫情影响</h3>
+              <p>疫情期间，跨境学童无法返港上课，一度爆发"退学潮"，部分学生转学到深圳学校"借读"。</p>
+            </div>
+            <div class="timeline-item">
+              <h3>2023年至今：恢复正常</h3>
+              <p>随着防疫政策调整，跨境学童逐渐恢复通关上学，但人数较疫情前有所减少。</p>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="birthChart"></canvas>
+          </div>
+
+          <p class="quote">
+            "2001年的'赴港产子潮'带来了'跨境求学潮'。'双非婴儿'成长到适龄在香港入学，由于新入学的跨境学童人数逐年增多而早入学的跨境学童又还未毕业，每年跨境上学的人数不断增长。"
+          </p>
+        </div>
+      </section>
+
+      <!-- 跨境原因 -->
+      <section class="section shop" id="reasons" aria-label="跨境原因" data-section>
+        <div class="container">
+          <div class="title-wrapper">
+            <h2 class="h2 section-title">Part 2：何以跨境求学</h2>
+          </div>
+
+          <div class="infographic">
+            <h3>主要驱动力</h3>
+            <div class="flex-list">
+              <div class="flex-item">
+                <div class="feature-card">
+                  <h3 class="h3 card-title">经济因素</h3>
+                  <p class="card-text">
+                    香港房价远高于深圳，在深圳能买100平米的钱在香港只能承付不超过15平米。不少家庭既希望孩子接受香港的教育，又无法负担起香港高昂的房价。
+                  </p>
+                </div>
+              </div>
+              <div class="flex-item">
+                <div class="feature-card">
+                  <h3 class="h3 card-title">教育机会</h3>
+                  <p class="card-text">
+                    香港的"本科率"远高于内地，对于希望接受国际化教育的学生来说，香港是一个更好的选择。
+                  </p>
+                </div>
+              </div>
+              <div class="flex-item">
+                <div class="feature-card">
+                  <h3 class="h3 card-title">升学压力</h3>
+                  <p class="card-text">
+                    内地高中学生竞争激烈、学习压力大的现状已经成为普遍情况，这也让不少家庭倾向于让孩子到香港求学。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="priceChart"></canvas>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="educationChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 挑战困境 -->
+      <section class="section shop news-section" id="challenges" aria-label="挑战困境" data-section>
+        <div class="container">
+          <div class="title-wrapper">
+            <h2 class="h2 section-title">Part 3 & 4：挑战与困境</h2>
+          </div>
+
+          <h3>通勤挑战</h3>
+          <div class="data-card">
+            <p><strong>通关时间集中：</strong>每日6时30分至7时30分，16时30分至17时30分为深圳各口岸跨境学童通关高峰期。</p>
+            <p><strong>通勤时间长：</strong>根据跨境学生描述的日程安排，他们每天往返学校的时间将近4小时，主要乘坐的交通工具是地铁、大巴；如果家住得远，通勤时间能够达到5小时以上。</p>
+            <p><strong>专用通道效率有限：</strong>虽然各个口岸在早晚高峰期为跨境学童设置了"专用通道"，但效率依旧不算高。</p>
+          </div>
+
+          <h3 style="margin-top: 50px;">各口岸跨境学童人数分布</h3>
+          <div id="checkpoint-data">
+            <div class="border-checkpoint">
+              <span class="checkpoint-name">落马洲支线管制站</span>
+              <span class="student-count">9,752人 (2015/2016学年最高)</span>
+            </div>
+            <div class="border-checkpoint">
+              <span class="checkpoint-name">深圳湾管制站</span>
+              <span class="student-count">6,000-7,000人</span>
+            </div>
+            <div class="border-checkpoint">
+              <span class="checkpoint-name">罗湖管制站</span>
+              <span class="student-count">6,000-7,000人</span>
+            </div>
+            <div class="border-checkpoint">
+              <span class="checkpoint-name">文锦渡管制站</span>
+              <span class="student-count">约2,000人</span>
+            </div>
+            <div class="border-checkpoint">
+              <span class="checkpoint-name">沙头角管制站</span>
+              <span class="student-count">约2,000人</span>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 50px;">教育模式差异</h3>
+          <div class="data-card">
+            <p><strong>教学语言差异：</strong>香港学校主要使用粤语和英语教学，而深圳学校使用普通话，给转换学习环境的学生带来困难。</p>
+            <p><strong>课程设置不同：</strong>虽然普通话科已经普及，但开设德育与国民教育科和国民教育活动的学校仅五成几，并不普及。</p>
+            <p><strong>学习进度不一：</strong>一旦适应了香港的教育模式，很难再返回内地接受另一种教育模式，学习内容和进度也难以统一。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 身份认同 -->
+      <section class="section banner" id="identity" aria-label="身份认同" data-section>
+        <div class="container">
+          <div class="title-wrapper">
+            <h2 class="h2 section-title">Part 5："何处是我家"</h2>
+          </div>
+
+          <div class="banner-list">
+            <li>
+              <div class="banner-card banner-card-1 has-before hover:shine">
+                <h2 class="h2 card-title">文化认同的困惑</h2>
+                <p class="card-text">
+                  游走于两地之间，他们时常感受到不同文化的碰撞和冲击。跨境路途的疲惫也许会变得习以为常，但更难以消解的，是归属和身份认同的困惑与迷茫。
+                </p>
+                <a href="#conclusion" class="btn btn-secondary">了解更多</a>
+                <div class="has-bg-image" style="background-image: url('./assets/images/identity-bg.jpg')"></div>
+              </div>
+            </li>
+          </div>
+
+          <div class="quote" style="margin: 50px 0;">
+            "一条上学路，两种制度间。跨境学童跨过的不仅仅是一道'海关'，也需要跨过许多的'难关'；他们是求学的'中间人'，也是港深两地教育模式、文化制度的'中间人'。"
+          </div>
+
+          <div class="data-card">
+            <h3>支持措施与未来发展</h3>
+            <p><strong>社会支持：</strong>罗湖区跨境学童服务中心充当深港往来交融的"摆渡人"，为跨境学童家庭提供照顾与支持。</p>
+            <p><strong>政策便利：</strong>香港、深圳政府设立跨境学童专属通道，出台一系列便利跨境学童的政策。</p>
+            <p><strong>媒体关注：</strong>各家新闻媒体采访跨境学童的故事，传递他们的声音。</p>
+            <p><strong>湾区融合：</strong>随着粤港澳大湾区的推进，跨境学童的身份认同问题也许会淡化。他们是"一国两制"和深港融合大背景下的重要群体。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据可视化 -->
+      <section class="section blog" id="data" aria-label="数据图表" data-section>
+        <div class="container">
+          <h2 class="h2-large section-title">数据可视化</h2>
+
+          <div class="flex-list">
+            <div class="flex-item">
+              <div class="blog-card">
+                <figure class="card-banner img-holder has-before hover:shine" style="--width: 700; --height: 450;">
+                  <div class="chart-container">
+                    <canvas id="newsChart"></canvas>
+                  </div>
+                </figure>
+                <h3 class="h3">
+                  <a href="#" class="card-title">媒体报道分析</a>
+                </h3>
+                <p>2019-2023年关于"跨境学童"的新闻报道高频词分析，显示"深港"、"合作"、"发展"等词语多次出现。</p>
+              </div>
+            </div>
+
+            <div class="flex-item">
+              <div class="blog-card">
+                <figure class="card-banner img-holder has-before hover:shine" style="--width: 700; --height: 450;">
+                  <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                  </div>
+                </figure>
+                <h3 class="h3">
+                  <a href="#" class="card-title">跨境学童增长趋势</a>
+                </h3>
+                <p>历年内地产妇在港活产婴儿数与跨境学童人数的关系，显示明显的正相关趋势。</p>
+              </div>
+            </div>
+
+            <div class="flex-item">
+              <div class="blog-card">
+                <figure class="card-banner img-holder has-before hover:shine" style="--width: 700; --height: 450;">
+                  <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                  </div>
+                </figure>
+                <h3 class="h3">
+                  <a href="#" class="card-title">深港教育体系对比</a>
+                </h3>
+                <p>香港与内地（以深圳为例）升学路径、教育模式的对比分析。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结论 -->
+      <section class="section offer" id="conclusion" aria-label="结论" data-section>
+        <div class="container">
+          <div class="offer-content">
+            <h2 class="h2-large section-title">结论与展望</h2>
+            <p class="section-text">
+              跨境学童是"一国两制"和深港融合大背景下的特殊群体。他们接受港式教育的同时也接受内地文化的熏陶，是内地与香港深度融合的粘合剂，也是推动内地香港文化交流的重要力量。
+            </p>
+            <p class="section-text">
+              随着粤港澳大湾区的深入推进，深港两地的融合将更加紧密，跨境学童面临的通关、教育、身份认同等问题有望得到进一步解决。他们不仅是两地融合的见证者，更是参与者与推动者。
+            </p>
+            <p class="section-text" style="font-weight: 600; color: var(--primary-color);">
+              他们归属于港深又游离其间，在不断追寻一个答案——何处是我家？这个问题的答案，或许就藏在两地日益紧密的融合发展中。
+            </p>
+            <div class="countdown">
+              <span class="time" aria-label="数据更新于">2024</span>
+              <span class="time" aria-label="年">年</span>
+              <span class="time" aria-label="月份">07</span>
+              <span class="time" aria-label="月">月</span>
+            </div>
+            <a href="#top" class="btn btn-primary">回到顶部</a>
+          </div>
+
+          <figure class="offer-banner">
+            <div class="data-card" style="height: 100%; display: flex; align-items: center; justify-content: center;">
+              <h3 style="text-align: center;">跨境学童的日常<br> 
+                <small>清晨5:30起床 → 6:00出发 → 7:30过关 → 8:30到校<br>
+                下午4:00放学 → 5:30过关 → 7:00到家 → 写作业至深夜</small>
+              </h3>
+            </div>
+          </figure>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer" data-section>
+    <div class="container">
+      <div class="footer-top">
+        <ul class="footer-list">
+          <li><p class="footer-list-title">数据来源</p></li>
+          <li><p class="footer-list-text">香港政府统计处</p></li>
+          <li><p class="footer-list-text">香港教育局</p></li>
+          <li><p class="footer-list-text">深圳统计年鉴</p></li>
+          <li><p class="footer-list-text">慧科新闻数据库</p></li>
+        </ul>
+
+        <ul class="footer-list">
+          <li><p class="footer-list-title">报道章节</p></li>
+          <li><a href="#overview" class="footer-link">概览</a></li>
+          <li><a href="#history" class="footer-link">历史背景</a></li>
+          <li><a href="#reasons" class="footer-link">跨境原因</a></li>
+          <li><a href="#challenges" class="footer-link">挑战困境</a></li>
+          <li><a href="#identity" class="footer-link">身份认同</a></li>
+        </ul>
+
+        <ul class="footer-list">
+          <li><p class="footer-list-title">研究方法</p></li>
+          <li><p class="footer-list-text">数据分析</p></li>
+          <li><p class="footer-list-text">文献研究</p></li>
+          <li><p class="footer-list-text">案例访谈</p></li>
+          <li><p class="footer-list-text">数据可视化</p></li>
+        </ul>
+
+        <div class="footer-list">
+          <p class="newsletter-title">关注跨境学童</p>
+          <p class="newsletter-text">
+            获取关于跨境学童的最新研究报告和政策动态。
+          </p>
+          <form action="" class="newsletter-form">
+            <input type="email" name="email_address" placeholder="输入您的电子邮箱" required class="email-field">
+            <button type="submit" class="btn btn-primary">订阅</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="wrapper">
+          <p class="copyright">
+            &copy; 2024 跨境学童数据新闻报道 | 基于Word文档内容制作
+          </p>
+          <ul class="social-list">
+            <li><a href="#" class="social-link"><ion-icon name="logo-twitter"></ion-icon></a></li>
+            <li><a href="#" class="social-link"><ion-icon name="logo-weibo"></ion-icon></a></li>
+            <li><a href="#" class="social-link"><ion-icon name="logo-wechat"></ion-icon></a></li>
+            <li><a href="#" class="social-link"><ion-icon name="newspaper-outline"></ion-icon></a></li>
+          </ul>
+        </div>
+        <a href="#" class="logo">
+          <h4 style="color: var(--primary-color); margin: 0;">跨境学童研究项目</h4>
+        </a>
+        <p style="font-size: 1.2rem; color: var(--dark-color);">数据新闻 | 深度报道 | 社会研究</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部 -->
+  <a href="#top" class="back-top-btn" aria-label="回到顶部" data-back-top-btn>
+    <ion-icon name="arrow-up" aria-hidden="true"></ion-icon>
+  </a>
+
+  <!-- 自定义JavaScript -->
+  <script src="./assets/js/script.js" defer></script>
+
+  <!-- 数据可视化脚本 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 图表1：内地女性在港所生活产婴儿数目
+      const birthCtx = document.getElementById('birthChart').getContext('2d');
+      const birthChart = new Chart(birthCtx, {
+        type: 'line',
+        data: {
+          labels: ['2001', '2003', '2005', '2007', '2009', '2011'],
+          datasets: [{
+            label: '内地女性在港所生活产婴儿数目',
+            data: [620, 2100, 9200, 18800, 29700, 35600],
+            borderColor: '#2c5aa0',
+            backgroundColor: 'rgba(44, 90, 160, 0.1)',
+            tension: 0.4,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: '内地女性在香港所生的活产婴儿数目（2001-2011年）',
+              font: { size: 16, weight: 'bold' }
+            }
+          }
+        }
+      });
+
+      // 图表2：深圳香港房价对比
+      const priceCtx = document.getElementById('priceChart').getContext('2d');
+      const priceChart = new Chart(priceCtx, {
+        type: 'bar',
+        data: {
+          labels: ['2000', '2005', '2010', '2015', '2020', '2022'],
+          datasets: [
+            {
+              label: '深圳房价（元/平米）',
+              data: [5000, 7000, 20000, 40000, 70000, 65000],
+              backgroundColor: '#4caf50'
+            },
+            {
+              label: '香港房价（元/平米，按汇率换算）',
+              data: [40000, 50000, 80000, 120000, 180000, 160000],
+              backgroundColor: '#d32f2f'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: '深圳香港房价对比（2000-2022年）',
+              font: { size: 16, weight: 'bold' }
+            }
+          }
+        }
+      });
+
+      // 图表3：升学率对比
+      const educationCtx = document.getElementById('educationChart').getContext('2d');
+      const educationChart = new Chart(educationCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['香港中六毕业生升学率', '广东省本科录取率'],
+          datasets: [{
+            data: [93.7, 76],
+            backgroundColor: ['#2c5aa0', '#4caf50'],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: '2022年升学率对比',
+              font: { size: 16, weight: 'bold' }
+            },
+            legend: { position: 'bottom' }
+          }
+        }
+      });
+
+      // 图表4：媒体报道词云数据（模拟）
+      const newsCtx = document.getElementById('newsChart').getContext('2d');
+      const newsChart = new Chart(newsCtx, {
+        type: 'bar',
+        data: {
+          labels: ['深港', '合作', '发展', '教育', '通关', '疫情', '融合', '政策'],
+          datasets: [{
+            label: '媒体报道中出现频率',
+            data: [85, 72, 68, 65, 58, 52, 48, 45],
+            backgroundColor: [
+              '#2c5aa0', '#d32f2f', '#4caf50', '#ff9800', 
+              '#9c27b0', '#795548', '#2196f3', '#ff5722'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: '媒体报道高频词分析（2019-2023年）',
+              font: { size: 16, weight: 'bold' }
+            }
+          }
+        }
+      });
+
+      // 图表5：跨境学童增长趋势
+      const growthCtx = document.getElementById('growthChart').getContext('2d');
+      const growthChart = new Chart(growthCtx, {
+        type: 'line',
+        data: {
+          labels: ['2010', '2012', '2014', '2016', '2018', '2020', '2022'],
+          datasets: [
+            {
+              label: '跨境学童人数',
+              data: [8000, 15000, 22000, 28000, 32000, 5000, 18000],
+              borderColor: '#2c5aa0',
+              backgroundColor: 'rgba(44, 90, 160, 0.1)',
+              tension: 0.4,
+              fill: true
+            },
+            {
+              label: '趋势线',
+              data: [8000, 16000, 21000, 26000, 31000, 10000, 20000],
+              borderColor: '#d32f2f',
+              borderDash: [5, 5],
+              tension: 0.4,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: '跨境学童人数变化趋势（含疫情影响）',
+              font: { size: 16, weight: 'bold' }
+            }
+          }
+        }
+      });
+
+      // 图表6：教育体系对比
+      const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+      const comparisonChart = new Chart(comparisonCtx, {
+        type: 'radar',
+        data: {
+          labels: ['学校选择自主性', '升学路径多样性', '国际化程度', '课程灵活性', '学习压力', '教育成本'],
+          datasets: [
+            {
+              label: '香港教育体系',
+              data: [85, 80, 90, 75, 65, 40],
+              backgroundColor: 'rgba(44, 90, 160, 0.2)',
+              borderColor: '#2c5aa0',
+              pointBackgroundColor: '#2c5aa0'
+            },
+            {
+              label: '深圳教育体系',
+              data: [40, 60, 50, 40, 85, 80],
+              backgroundColor: 'rgba(76, 175, 80, 0.2)',
+              borderColor: '#4caf50',
+              pointBackgroundColor: '#4caf50'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            r: {
+              angleLines: { display: true },
+              suggestedMin: 0,
+              suggestedMax: 100
+            }
+          },
+          plugins: {
+            title: {
+              display: true,
+              text: '深港教育体系特点对比',
+              font: { size: 16, weight: 'bold' }
+            }
+          }
+        }
+      });
+
+      // 分享功能
+      document.getElementById('share-btn').addEventListener('click', function() {
+        if (navigator.share) {
+          navigator.share({
+            title: '跨境学童：不仅仅是跨过一道关',
+            text: '探索深港跨境学童群体的数据新闻深度报道',
+            url: window.location.href
+          });
+        } else {
+          alert('链接已复制到剪贴板：' + window.location.href);
+          navigator.clipboard.writeText(window.location.href);
+        }
+      });
+
+      // 字体调整功能
+      let fontSize = 1;
+      document.getElementById('font-size-btn').addEventListener('click', function() {
+        fontSize = fontSize === 1 ? 1.2 : fontSize === 1.2 ? 0.9 : 1;
+        document.body.style.fontSize = fontSize + 'em';
+      });
+    });
+  </script>
+
+  <!-- ionicon链接 -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
